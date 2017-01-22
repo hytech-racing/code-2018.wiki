@@ -43,11 +43,24 @@ When the vehicle is in Ready To Drive state:
 - Send a boolean CAN Bus message of whether or not the brake pedal is pressed. 
     - This message is used by the Power Control Unit in controlling the brake light.
 
+### Signal to Torque Translation
+The analog voltage readings must be translated into torque values to be sent to the motor controller. The higher value of the two throttle control readings should be ignored. The team must decide on or create a throttle curve. This curve will be approximated by a function that takes in the lesser of the two throttle control readings, and outputs a torque value. That torque value will be transmitted onto CAN Bus for the motor controller to read. Torque should be adjusted using data from the motor controller in order to not draw more than 80 kW of power from the batteries in the FSAE competition [EV 2.2.1].
+
+### Boost Control
+Boost Control is an optional feature that allows the driver to enable a temporary state of higher vehicle performance. Normally, the vehicle will operate within its nominal limits, but for short periods of time, extra torque may be useful. The basis of Boost Control is that after pressing a button, the throttle torque curve will change for ten seconds, during which more torque will be available to the driver.
+#### Boost Control steps
+The driver will have the ability to press a boost button on the dashboard or steering wheel. When this button is pressed, a message will be sent over CAN Bus and read by the Throttle Control Unit. The Throttle Control Unit must ignore a boost button press message if there was one received within the previous 20 seconds.
+For ten seconds after the message is received, a secondary ‘boosted’ throttle curve can be used that approaches the maximum ratings of the tractive system. After ten seconds, the Throttle Control Unit must switch back to using the normal throttle curve.
+A valid boost button request should be acknowledged by a message on the CAN Bus. The message should be periodically sent until the boost is complete, followed by a message conveying that the boost is complete.
+**Boost Control should be ended immediately if any motor or motor controller thermal limits are exceeded.**
+
 # Energy Regeneration
 Regenerating energy is allowed when the vehicle speed is greater than 5 kph (FSAE EV2.2.7). To use regenerative braking, send a negative value for torque. (TODO finish this)
 
-# Vehicle Startup
+# Brake System Plausibility Device (BSPD)
+The BSPD will be located on the same circuit board as the Throttle Control Unit. In the case of a fault, it will act via hardware to open the shutdown circuit. The Throttle Control Unit should read a signal from the BSPD and send out a message immediately on CAN Bus if the signal drops, indicating a BSPD fault. This message will be read by the Power Control Unit causing it to enter a Fatal Fault state. In order to make things easier in hardware and software, if a BSPD fault occurs, the vehicle must be completely turned off to clear the fault. Therefore, the software does not need to support a BSPD fault being cleared.
 
+# Vehicle Startup
 [**See Google Doc for diagram**](https://docs.google.com/document/d/1P6u3YTCQn9NFeNZMx39_NKAdLOIr1kBXL8xD6fvI6Rs/edit#bookmark=id.p2ldf54ytkzy)
 
 ## Inverter Initialization (AKA _Enabling Inverter_ in diagram) and Ready to Drive State
@@ -70,16 +83,3 @@ Entering _Tractive System Active_ state takes place:
 
 > If there is a Software Fault, BMS Fault, or IMD Fault, the Power Control Unit will enter a Fatal Fault state. Since the tractive system will be disabled, the Throttle Control Unit should enter the Tractive System Not Active State outlined in Step 2. (TODO maybe revert this to entering a fatal fault state)
 
-When the Throttle Control Unit is in each state of the Inverter Enable process, a CAN Bus message should be sent out periodically that says what state the vehicle is in. A new message should be sent as soon as a new state is entered. See Communications on CAN Bus below.
-Signal to Torque Translation
-The analog voltage readings must be translated into torque values to be sent to the motor controller. The higher value of the two throttle control readings should be ignored. The team must decide on or create a throttle curve. This curve will be approximated by a function that takes in the lesser of the two throttle control readings, and outputs a torque value. That torque value will be transmitted onto CAN Bus for the motor controller to read. Torque should be adjusted using data from the motor controller in order to not draw more than 80 kW of power from the batteries in the FSAE competition [EV 2.2.1].
-Boost Control
-Boost Control is an optional feature that allows the driver to enable a temporary state of higher vehicle performance. Normally, the vehicle will operate within its nominal limits, but for short periods of time, extra torque may be useful. The basis of Boost Control is that after pressing a button, the throttle torque curve will change for ten seconds, during which more torque will be available to the driver.
-
-Steps:
-The driver will have the ability to press a boost button on the dashboard or steering wheel. When this button is pressed, a message will be sent over CAN Bus and read by the Throttle Control Unit. The Throttle Control Unit must ignore a boost button press message if there was one received within the previous 20 seconds.
-For ten seconds after the message is received, a secondary ‘boosted’ throttle curve can be used that approaches the maximum ratings of the tractive system. After ten seconds, the Throttle Control Unit must switch back to using the normal throttle curve.
-A valid boost button request should be acknowledged by a message on the CAN Bus. The message should be periodically sent until the boost is complete, followed by a message conveying that the boost is complete.
-Boost Control should be ended immediately if any motor or motor controller thermal limits are exceeded.
-Brake System Plausibility Device (BSPD)
-The BSPD will be located on the same circuit board as the Throttle Control Unit. In the case of a fault, it will act via hardware to open the shutdown circuit. The Throttle Control Unit should read a signal from the BSPD and send out a message immediately on CAN Bus if the signal drops, indicating a BSPD fault. This message will be read by the Power Control Unit causing it to enter a Fatal Fault state. In order to make things easier in hardware and software, if a BSPD fault occurs, the vehicle must be completely turned off to clear the fault. Therefore, the software does not need to support a BSPD fault being cleared.
