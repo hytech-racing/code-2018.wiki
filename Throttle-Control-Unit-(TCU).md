@@ -1,5 +1,7 @@
 # Description
-The Throttle Control Unit is a device that will sit at the front of the car on the Pedal Box Board, near the brake and throttle pedals. It senses the angle of each pedal to determine safely how much torque the motor controller should produce with the motor. It also reads a signal from the Brake System Plausibility Device (BSPD) located on the same board to sense if the BSPD has detected a fault.
+The Throttle Control Unit is a device that will sit at the front of the car on the Pedal Box Board, near the brake and throttle pedals. What it does:
+- Senses the angle of each pedal to determine safely how much torque the motor controller should produce with the motor. 
+- Reads a signal from the Brake System Plausibility Device (BSPD) (located on the same board) to sense if the BSPD has detected a fault.
 
 # CAN Bus Communication
 The Throttle Control Unit should periodically send out messages on CAN Bus detailing its current state including:
@@ -61,7 +63,8 @@ Regenerating energy is allowed when the vehicle speed is greater than 5 kph (FSA
 The BSPD will be located on the same circuit board as the Throttle Control Unit. In the case of a fault, it will act via hardware to open the shutdown circuit. The Throttle Control Unit should read a signal from the BSPD and send out a message immediately on CAN Bus if the signal drops, indicating a BSPD fault. This message will be read by the Power Control Unit causing it to enter a Fatal Fault state. In order to make things easier in hardware and software, if a BSPD fault occurs, the vehicle must be completely turned off to clear the fault. Therefore, the software does not need to support a BSPD fault being cleared.
 
 # Vehicle Startup
-[**See Google Doc for diagram**](https://docs.google.com/document/d/1P6u3YTCQn9NFeNZMx39_NKAdLOIr1kBXL8xD6fvI6Rs/edit#bookmark=id.p2ldf54ytkzy)
+[![Capture.png](https://s30.postimg.org/bkhtu8c7l/Capture.png)](https://postimg.org/image/9362mysb1/)
+[**Google Doc containing diagram**](https://docs.google.com/document/d/1P6u3YTCQn9NFeNZMx39_NKAdLOIr1kBXL8xD6fvI6Rs/edit#bookmark=id.p2ldf54ytkzy)
 
 ## Inverter Initialization (AKA _Enabling Inverter_ in diagram) and Ready to Drive State
 Entering _Tractive System Active_ state takes place:
