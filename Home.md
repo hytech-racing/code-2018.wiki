@@ -8,3 +8,6 @@ Make it a better version of the ECU programming guide. ❤❤
 [Formula Hybrid Rules](http://www.formula-hybrid.org/wp-content/uploads/2017-Formula-Hybrid-Rules-Rev-1.pdf)
 
 # Component Manuals
+
+# Key terms
+_Shutdown circuit closed_ - Tractive system active
