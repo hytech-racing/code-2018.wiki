@@ -11,14 +11,23 @@ A Toggle Button and Select Button may be included on the dashboard. Their purpos
 * A GLV Power Light lights up automatically when the GLV system is powered. This is not controlled by software.
     * `light_active_1[0]`
 * An IMD Fault Light must light up if an IMD Fault is declared by the Power Control Unit. If this fault is declared, the light should stay on until the GLV system is restarted.
+    * `light_active_1[1]`
 * A BMS Fault Light must light up if a BMS Fault is declared by the Power Control Unit. If this fault is declared, the light should stay on until the GLV system is restarted.
+    * `light_active_1[2]`
 * A BSPD Fault Light must light up if a BSPD Fault is declared by the Throttle Control Unit. If this fault is declared, the light should stay on until the GLV system is restarted.
+    * `light_active_1[3]`
 * A Cooling Fault Light must light up if a Cooling Fault is declared by the Cooling Control Unit.
+    * `light_active_1[4]`
 * A Communication Fault Light must light up if any ECU declares a Communication Fault by sending a specific CAN message, or if the Dashboard ECU detects a loss in communication.
+    * `light_active_1[5]`
 * A Motor Controller Fault Light must light up if the Motor Controller declares a fault. This light should turn off if the fault is cleared.
+    * `light_active_1[6]`
 * A Pedal Implausibility Fault Light must light up if the Throttle Control Unit declares a Pedal Implausibility. This light should turn off if the fault is cleared.
+    * `light_active_1[7]`
 * A General Fault Light should light up if any other fault is declared.
+    * `light_active_2[0]`
 * The Start Button Light must light up per the above Buttons section.
+    * `light_active_2[1]`
 
 A row of individually addressable WS2812B RGB LEDs will be used to indicate the amount of torque the driver is requesting from the motor controller. These LEDs can also indicate information by changing color. One possible use would be to differentiate positive torque vs negative torque (regeneration). Another possible use would be to indicate the state of charge of the Accumulator, though this may be better served with a numerical display.
 
