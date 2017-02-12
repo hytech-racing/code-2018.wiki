@@ -9,6 +9,7 @@ A Toggle Button and Select Button may be included on the dashboard. Their purpos
 
 # Lights
 * A GLV Power Light lights up automatically when the GLV system is powered. This is not controlled by software.
+    * `light_active_1[0]`
 * An IMD Fault Light must light up if an IMD Fault is declared by the Power Control Unit. If this fault is declared, the light should stay on until the GLV system is restarted.
 * A BMS Fault Light must light up if a BMS Fault is declared by the Power Control Unit. If this fault is declared, the light should stay on until the GLV system is restarted.
 * A BSPD Fault Light must light up if a BSPD Fault is declared by the Throttle Control Unit. If this fault is declared, the light should stay on until the GLV system is restarted.
