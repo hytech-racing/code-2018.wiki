@@ -10,6 +10,9 @@ Make it a better version of the ECU programming guide. ❤❤
 # Component Manuals
 
 # Key terms
-_Shutdown circuit closed_ - Tractive system active
-_BSPD_ - Brake Sensor Plausibility Device
-_IMD_ - Isolation Monitoring Device
+- _Shutdown circuit closed_ 
+    - Tractive system active
+- _BSPD_ 
+    - Brake Sensor Plausibility Device
+- _IMD_ 
+    - Isolation Monitoring Device
