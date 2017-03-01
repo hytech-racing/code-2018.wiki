@@ -33,9 +33,10 @@ The Power Control Unit should periodically send out messages on CAN Bus detailin
 - Calculated voltage of DISCHARGE_OK
 - Calculated voltage of GLV battery
 - Calculated voltage of Shutdown Circuit
+- Calculated temperature as read by onboard thermistor
 - Fault status of OKHS (boolean)
 - Fault status of DISCHARGE_OK (boolean)
-- Temperature as read by onboard thermistor
+
 
 The following Shutdown Circuit Initialization states should be sent in a CAN Bus message periodically as well as immediately upon change of state.
 - Waiting for IMD or BMS (if OKHS signal is low or DISCHARGE_OK signal is low)
