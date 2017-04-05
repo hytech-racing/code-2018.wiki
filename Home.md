@@ -18,3 +18,6 @@ Make it a better version of the ECU programming guide. ❤❤
     - Brake Sensor Plausibility Device
 - _IMD_ 
     - Isolation Monitoring Device
+
+# Important rules
+- EV 7.1.1
