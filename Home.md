@@ -7,6 +7,8 @@ Make it a better version of the ECU programming guide. ❤❤
 # Important pages
 [Formula Hybrid Rules](http://www.formula-hybrid.org/wp-content/uploads/2017-Formula-Hybrid-Rules-Rev-1.pdf)
 
+[External Wiring Diagram](https://raw.githubusercontent.com/hytech-racing/circuits-2017/master/External%20Diagram%20v2.png)
+
 # Component Manuals
 
 # Key terms
