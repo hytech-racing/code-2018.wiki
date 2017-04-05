@@ -2,6 +2,8 @@
 The Power Control Unit sits at the back of the car on the Power Board. It latches the shutdown circuit, and has the ability to cut off the shutdown circuit via software. It also monitors voltages of the GLV battery and other signals. Each relay on the board has an indicator LED on the switching side, for use in troubleshooting.
 
 # Vehicle Startup
+## At teensy boot
+The Inverter SSR `Pin D6` needs to come on when board is started
 ## Shutdown Circuit Initialization
 The shutdown circuit begins on this board and travels through a number of safety systems on the car before powering the tractive system relays. The software requirements to close these relays and make the car enter the “Ready to Drive” state is a multistep process of which the Power Control Unit is responsible for only the first few steps. The following process is required for Shutdown Circuit initialization and occurs once at vehicle startup and never again. See the Startup Sequence of TCU for state diagram of this transition.
 
@@ -9,6 +11,7 @@ The shutdown circuit begins on this board and travels through a number of safety
 2. The driver must press the start button on the dashboard to continue the startup process. When the button is pressed, a message will be sent out on CAN  Bus that this ECU will read. After that, it can proceed with enabling the shutdown circuit.
 3. Close the Software Switch SSR. In the case of a fault discovered by software, a message will be sent on CAN Bus. This ECU must read that message and open the software switch SSR. If the Software Switch SSR is opened at any point after its initial close during startup, it must not be closed again without fully turning off the GLV system.
 4. Briefly (1 second is fine) close the software latch SSR. While the OKHS and DISCHARGE_OK signals stay high, and the software switch SSR is closed, the latch relay will stay closed, powering the shutdown circuit. The Software Latch SSR must only operate once, after which the GLV system must be powered off before it can be operated again.
+    - Software SSRs are changed by turning on IMD SSR `Pin 11` and BMS SSR `Pin 10` when VCC Air state is reached
 
 > When the Power Control Unit is in each state of the Shutdown Circuit Initialization process, a CAN Bus message should be sent out periodically that says what state the vehicle is in. A new message should be sent as soon as a new state is entered. See Communications on CAN Bus below.
 
