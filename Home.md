@@ -1,13 +1,13 @@
-Welcome to the code-2017 wiki!
+Welcome to the code-2018 wiki!
 
 Please try to put as much information as you can on this.
 
 Make it a better version of the ECU programming guide. ❤❤
 
 # Important pages
-[Formula Hybrid Rules](http://www.formula-hybrid.org/wp-content/uploads/2017-Formula-Hybrid-Rules-Rev-1.pdf)
+[Formula Hybrid Rules](http://www.formula-hybrid.org/wp-content/uploads/2018-Formula-Hybrid-Rules-Rev-0.pdf)
 
-[External Wiring Diagram](https://raw.githubusercontent.com/hytech-racing/circuits-2017/master/External%20Diagram%20v2.png)
+[External Wiring Diagram](https://raw.githubusercontent.com/hytech-racing/circuits-2018/master/External%20Diagram.png)
 
 # Component Manuals
 
